@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paket Kerja Sama Portal Akademi Sepak Bola</title>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="paket-inti.css">
+<style>
+.back{display:inline-block;color:#c3cdea;font-size:13px;text-decoration:none;margin-bottom:8px}.back:hover{color:#fff}
+code{background:#eef1f8;padding:1px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a class="back" href="./">&larr; Semua paket kerja sama</a>
+<h1>Paket Kerja Sama Portal Akademi Sepak Bola</h1>
+<p>Formulir klub, daftar pemain, surat penawaran, kontrak, berita acara, dan kuitansi dalam satu tempat.</p>
+<nav id="nav">
+<button data-t="mulai" class="on">1. Mulai</button><button data-t="form">2. Formulir Klub</button><button data-t="data">3. Daftar Pemain</button><button data-t="dok">4. Dokumen</button><button data-t="ekspor">5. Ekspor</button>
+</nav></div></header>
+<main>
+
+<div class="tab on" id="tab-mulai">
+<section class="card"><h2><span>&#9733;</span>Alur Kerja Sama</h2><p class="h">Ikuti urut dari atas. Tanda centang muncul otomatis saat bagian terisi.</p>
+<ol class="steps" id="alur"><li id="a1">Isi pengaturan penyedia dan harga di bawah (sekali saja, tersimpan di perangkat ini).</li>
+<li id="a2">Di tab <b>4. Dokumen</b>, cetak <b>Surat Penawaran</b> untuk klub.</li>
+<li id="a3">Klub setuju: isi <b>Formulir Klub</b> (tab 2) bersama pemilik atau pelatih kepala.</li>
+<li id="a4">Masukkan <b>daftar pemain</b> (tab 3): tempel dari WhatsApp atau impor Excel.</li>
+<li id="a5">Cetak <b>Kontrak</b> (tab 4), tanda tangan, terima <b>uang muka</b>, lalu cetak <b>Kuitansi</b>.</li>
+<li id="a6">Unduh <b>Paket Data</b> (tab 5), siapkan portal, lalu serah terima dengan <b>Berita Acara</b>.</li></ol></section>
+
+<section class="card"><h2><span>1</span>Pengaturan Penyedia Jasa</h2><p class="h">Muncul di kop surat, kontrak, dan kuitansi. Bila sudah diisi di paket lain pada situs ini, isian diambil otomatis.</p>
+<div class="grid">
+<div><label class="req">Nama</label><input type="text" data-k="pen_nama" value="Jauhari Saputra"></div>
+<div><label>Sebutan usaha / keterangan</label><input type="text" data-k="pen_usaha" value="Jasa Pembuatan Aplikasi Web Sekolah, Klub &amp; Usaha"></div>
+<div style="grid-column:1/-1"><label>Alamat penyedia</label><input type="text" data-k="pen_alamat" value="Tebas, Kabupaten Sambas, Kalimantan Barat"></div>
+<div><label>Pekerjaan (untuk kontrak)</label><input type="text" data-k="pen_kerja" placeholder="mis. Guru / Pengembang Aplikasi Web"></div>
+<div><label class="req">Nomor WhatsApp</label><input type="tel" data-k="pen_wa"></div>
+<div><label>Email</label><input type="email" data-k="pen_email"></div>
+<div><label>Bank &amp; nomor rekening</label><input type="text" data-k="pen_rek" placeholder="mis. BRI 1234-56-789012-34-5"></div>
+<div><label>Atas nama rekening</label><input type="text" data-k="pen_rekan" placeholder="Jauhari Saputra"></div>
+<div><label>Kota penulisan surat</label><input type="text" data-k="pen_kota" value="Tebas"></div>
+</div></section>
+
+<section class="card"><h2><span>2</span>Harga &amp; Ketentuan</h2><p class="h">Angka ini masuk otomatis ke penawaran, kontrak, dan kuitansi.</p>
+<div class="grid">
+<div><label>Biaya setup (Rp)</label><input type="number" data-k="h_setup" value="1500000"></div>
+<div><label>Pemeliharaan per bulan (Rp)</label><input type="number" data-k="h_bulan" value="100000"></div>
+<div><label>Fitur tambahan per fitur (Rp)</label><input type="number" data-k="h_fitur" value="250000"></div>
+<div><label>Uang muka (%)</label><input type="number" data-k="h_dp" value="50"></div>
+<div><label>Waktu pengerjaan (hari kerja)</label><input type="number" data-k="h_hari" value="7"></div>
+<div><label>Masa berlaku penawaran (hari)</label><input type="number" data-k="h_berlaku" value="30"></div>
+<div><label>Jatuh tempo bayar bulanan (tanggal)</label><input type="number" data-k="h_tempo" value="5"></div>
+<div><label>Batas keterlambatan bayar (hari)</label><input type="number" data-k="h_telat" value="30"></div>
+<div><label>Respon perbaikan (hari kerja)</label><input type="number" data-k="h_respon" value="2"></div>
+<div><label>Masa perjanjian (bulan)</label><input type="number" data-k="h_masa" value="12"></div>
+<div><label>Kanal laporan masalah</label><input type="text" data-k="h_kanal" value="WhatsApp"></div>
+<div><label>Pengadilan sengketa</label><input type="text" data-k="h_pn" value="Pengadilan Negeri Sambas"></div>
+<div><label>Nomor surat penawaran</label><input type="text" data-k="h_nosurat" placeholder="001/PNW/XII/2026"></div>
+<div><label>Nomor kontrak</label><input type="text" data-k="h_nokontrak" placeholder="001/KTR/XII/2026"></div>
+<div><label>Tanggal surat</label><input type="date" data-k="h_tglsurat"></div>
+<div><label>Tanggal kontrak / serah terima</label><input type="date" data-k="h_tglkontrak"></div>
+</div>
+<div class="note">Harga di atas hanya contoh awal. Sesuaikan dengan hasil hitungan Bapak. Pengaturan ini tidak dikirim ke mana pun; tersimpan di browser ini.</div></section>
+</div>
+
+<div class="tab" id="tab-form">
+<div class="note noprint" style="margin:0 0 16px">Isi bagian yang diketahui; kolom bertanda <b style="color:#c62828">*</b> wajib. Isian tersimpan otomatis di browser ini.</div>
+<section class="card"><h2><span>1</span>Identitas Klub / SSB</h2><p class="h">Muncul di kop portal, pesan pengingat WhatsApp, dan kontrak.</p>
+<div class="grid">
+<div><label class="req">Nama klub / akademi</label><input type="text" data-k="nama" placeholder="mis. Borneo Inspire Soccer Academy"></div>
+<div><label>Nama singkat</label><input type="text" data-k="singkat" placeholder="mis. BISA"></div>
+<div><label>Tahun berdiri</label><input type="text" data-k="berdiri" inputmode="numeric"></div>
+<div style="grid-column:1/-1"><label class="req">Alamat sekretariat / lapangan</label><input type="text" data-k="alamat"></div>
+<div><label>Kecamatan</label><input type="text" data-k="kecamatan"></div>
+<div><label class="req">Kabupaten / Kota</label><input type="text" data-k="kabupaten"></div>
+<div><label>Provinsi</label><input type="text" data-k="provinsi"></div>
+<div><label>Email klub</label><input type="email" data-k="email"></div>
+<div><label>Instagram / YouTube / Facebook</label><input type="text" data-k="sosmed"></div>
+<div><label class="req">Nama pemilik / ketua (penanda tangan kontrak)</label><input type="text" data-k="wakil"></div>
+<div><label>Jabatan</label><select data-k="wakil_jab"><option>Pemilik</option><option>Ketua</option><option>Pelatih Kepala</option><option>Manajer</option></select></div>
+<div><label class="req">WhatsApp pemilik / ketua</label><input type="tel" data-k="wakil_wa"></div>
+</div></section>
+
+<section class="card"><h2><span>2</span>Pelatih &amp; Pengurus</h2><p class="h">Pelatih kepala memegang PIN dasbor pelatih. Nomor WhatsApp pelatih tampil di tombol "Hubungi pelatih" pada halaman pemain.</p>
+<div class="tw"><table class="t" id="t-pelatih"><thead><tr><th>Nama</th><th>Peran</th><th>No. WhatsApp</th><th></th></tr></thead><tbody></tbody></table></div>
+<p style="margin:10px 0 0"><button class="b2" type="button" onclick="tambahBaris('pelatih')">+ Tambah orang</button> <span class="small" id="sum-pelatih"></span></p></section>
+
+<section class="card"><h2><span>3</span>Iuran &amp; Pembayaran</h2><p class="h">Dipakai di dasbor iuran dan template pesan pengingat.</p>
+<div class="grid">
+<div><label class="req">Iuran bulanan per pemain (Rp)</label><input type="number" data-k="iuran" min="0" step="5000"></div>
+<div><label>Jatuh tempo iuran (tanggal)</label><input type="number" data-k="tempo_iuran" min="1" max="31" placeholder="10"></div>
+<div><label>Uang pendaftaran pemain baru (Rp, jika ada)</label><input type="number" data-k="daftar" min="0" step="5000"></div>
+<div><label>Cara bayar</label><select data-k="cara_bayar"><option>Tunai dan transfer</option><option>Tunai saja</option><option>Transfer saja</option></select></div>
+<div style="grid-column:1/-1"><label>Rekening klub (untuk ditampilkan di pesan pengingat)</label><input type="text" data-k="rek_klub" placeholder="mis. BRI 1234-56-789012-34-5 a.n. ..."></div>
+</div></section>
+
+<section class="card"><h2><span>4</span>Kelompok Umur &amp; Jadwal Latihan</h2><p class="h">Centang kelompok umur yang dibina.</p>
+<div class="chips" data-c="ku">
+<label><input type="checkbox" value="U-8"> U-8</label><label><input type="checkbox" value="U-10"> U-10</label><label><input type="checkbox" value="U-12"> U-12</label><label><input type="checkbox" value="U-14"> U-14</label><label><input type="checkbox" value="U-15"> U-15</label><label><input type="checkbox" value="U-17"> U-17</label><label><input type="checkbox" value="Senior"> Senior</label><label><input type="checkbox" value="Putri"> Putri</label>
+</div>
+<div style="margin-top:12px"><label>Jadwal latihan</label><textarea rows="2" data-k="jadwal" placeholder="mis. Selasa & Kamis 15.30–17.30, Minggu 07.00–09.00 di Lapangan ..."></textarea></div></section>
+
+<section class="card"><h2><span>5</span>Fitur Portal</h2><p class="h">Fitur standar sudah termasuk. Centang fitur yang diinginkan.</p>
+<div class="chips" data-c="fitur">
+<label><input type="checkbox" value="Login pemain/orang tua (nomor HP + PIN)" checked> Login pemain / orang tua</label>
+<label><input type="checkbox" value="Pendaftaran pemain baru + verifikasi pelatih" checked> Pendaftaran pemain baru</label>
+<label><input type="checkbox" value="Aturan satu pemain satu klub (tolak yang masih terdaftar di klub lain)" checked> Satu pemain satu klub</label>
+<label><input type="checkbox" value="Pencatatan iuran bulanan" checked> Pencatatan iuran</label>
+<label><input type="checkbox" value="Pengingat iuran lewat WhatsApp" checked> Pengingat WhatsApp</label>
+<label><input type="checkbox" value="Absensi latihan (fitur tambahan)"> Absensi latihan <small>(tambahan)</small></label>
+<label><input type="checkbox" value="Jadwal pertandingan & hasil (fitur tambahan)"> Jadwal &amp; hasil pertandingan <small>(tambahan)</small></label>
+<label><input type="checkbox" value="Rapor perkembangan pemain (fitur tambahan)"> Rapor perkembangan pemain <small>(tambahan)</small></label>
+<label><input type="checkbox" value="Kartu anggota digital (fitur tambahan)"> Kartu anggota digital <small>(tambahan)</small></label>
+</div></section>
+
+<section class="card"><h2><span>6</span>Berkas yang Perlu Dikirim</h2><p class="h">Kirim terpisah lewat WhatsApp atau email. Centang yang sudah disiapkan.</p>
+<div class="chips" data-c="berkas">
+<label><input type="checkbox" value="Logo klub (PNG/JPG)"> Logo klub</label>
+<label><input type="checkbox" value="Warna seragam / warna utama klub"> Warna klub</label>
+<label><input type="checkbox" value="Foto tim atau lapangan (opsional)"> Foto tim / lapangan</label>
+<label><input type="checkbox" value="Daftar pemain (WhatsApp/Excel)"> Daftar pemain</label>
+</div></section>
+
+<section class="card"><h2><span>7</span>Persetujuan &amp; Catatan</h2>
+<div><label>Catatan atau permintaan khusus</label><textarea rows="3" data-k="catatan" placeholder="mis. warna tampilan, kelompok umur yang dipisah, jadwal mulai pakai"></textarea></div>
+<label style="display:flex;gap:8px;align-items:flex-start;margin:14px 0 0;font-weight:500"><input type="checkbox" id="setuju" style="margin-top:3px"> Saya mewakili klub dan menyetujui data pada formulir ini dipakai hanya untuk menyiapkan portal klub kami. Data pemain, termasuk pemain di bawah umur, dikumpulkan dengan sepengetahuan orang tua/wali dan tidak dibagikan kepada pihak lain.</label>
+<div class="grid" style="margin-top:12px">
+<div><label class="req">Nama pengisi</label><input type="text" data-k="pengisi"></div>
+<div><label>Tanggal pengisian</label><input type="date" data-k="tglisi"></div>
+</div></section>
+</div>
+
+<div class="tab" id="tab-data">
+<section class="card"><h2><span>A</span>Tempel Daftar dari WhatsApp</h2><p class="h">Satu baris satu pemain: <b>nama</b> lalu <b>nomor HP orang tua</b>. Contoh: <code>Akmal +62 858-2866-2173</code>. Saudara dengan nomor sama boleh ditulis dua baris.</p>
+<textarea id="tempel" rows="6" placeholder="Akmal +62 858-2866-2173&#10;Raja +62 822-5697-1108&#10;Zakir +62 822-5697-1108"></textarea>
+<p style="margin:10px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button class="b1" type="button" onclick="prosesTempel(false)">Tambahkan ke daftar</button><button class="b2" type="button" onclick="prosesTempel(true)">Ganti seluruh daftar</button></p>
+<div id="hasil-tempel"></div></section>
+
+<section class="card"><h2><span>B</span>Impor dari Excel (opsional)</h2><p class="h">Kolom yang dikenali: <b>Nama</b>, <b>HP / WA / Telepon</b>, <b>Tanggal lahir</b>, <b>Posisi</b>, <b>Kelompok umur / KU</b>. Baris judul boleh di mana saja dalam 10 baris pertama.</p>
+<div class="drop"><input type="file" id="f-pemain" accept=".xlsx,.xls,.csv"><p class="small" style="margin:8px 0 0">Diproses di browser ini saja, tidak diunggah ke server.</p></div>
+<div id="hasil-excel"></div></section>
+
+<section class="card"><h2><span>C</span>Daftar Pemain</h2><p class="h">Periksa dan lengkapi. Tanggal lahir dan posisi boleh menyusul; pemain dapat melengkapinya sendiri setelah portal jadi.</p>
+<div class="tw"><table class="t" id="t-pemain"><thead><tr><th>Nama pemain</th><th>No. HP orang tua</th><th>Tanggal lahir</th><th>Posisi</th><th>Kelompok umur</th><th></th></tr></thead><tbody></tbody></table></div>
+<p style="margin:10px 0 0"><button class="b2" type="button" onclick="tambahBaris('pemain')">+ Tambah pemain</button> <button class="b2" type="button" onclick="tambahBaris('pemain',5)">+ 5 baris</button> <span class="small" id="sum-pemain"></span></p>
+<div class="note" id="saudara-info"></div></section>
+</div>
+
+<div class="tab" id="tab-dok">
+<div id="dok-bar" class="card noprint" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+<label style="margin:0">Dokumen:</label>
+<select id="dok-pilih" style="width:auto"><option value="penawaran">Surat Penawaran</option><option value="kontrak">Perjanjian Jasa (Kontrak)</option><option value="bast">Berita Acara Serah Terima</option><option value="kuitansi">Kuitansi</option></select>
+<select id="kw-jenis" style="width:auto" class="hide"><option value="dp">Uang muka setup</option><option value="lunas">Pelunasan setup</option><option value="bulan">Pemeliharaan 1 bulan</option><option value="fitur">Fitur tambahan</option></select>
+<button class="b1" type="button" onclick="window.print()">Cetak / Simpan PDF</button>
+<span class="small">Bagian kuning belum diisi (tidak tercetak berwarna). Pada dialog cetak, pilih "Simpan sebagai PDF" dan matikan "Header dan footer".</span>
+</div>
+<div id="dok-area"></div>
+</div>
+
+<div class="tab" id="tab-ekspor">
+<section class="card"><h2><span>&#8681;</span>Paket Data</h2><p class="h">Berkas yang diserahkan ke pengembang untuk menyiapkan aplikasi.</p>
+<div id="ringkas"></div>
+<p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button class="b1" type="button" onclick="unduhExcel()">Unduh Paket Data (Excel)</button><button class="b2" type="button" onclick="unduhJson()">Unduh Cadangan Formulir (JSON)</button><label class="b2" style="display:inline-flex;align-items:center;margin:0;padding:9px 14px;border-radius:8px;cursor:pointer;font-size:14px">Muat Cadangan (JSON)<input type="file" accept=".json" hidden onchange="this.files[0]&&muatJson(this.files[0])"></label><button class="b2" type="button" onclick="hapusDraft()">Kosongkan semua isian</button></p>
+<div class="note">Excel berisi sheet <b>Klub</b>, <b>Pelatih</b>, dan <b>Pemain</b>. Sheet Pemain memakai kolom yang sama dengan daftar awal di Apps Script portal (nama, nomor HP), ditambah tanggal lahir, posisi, dan kelompok umur.</div>
+<div class="note bad">Daftar pemain memuat nomor HP orang tua dan data anak. Simpan file Excel ini hanya di perangkat Bapak dan jangan diunggah ke repo publik.</div>
+</section>
+</div>
+</main>
+<div id="toast"></div>
+<script src="paket-inti.js"></script>
+<script>
+const POS=['','Kiper','Bek','Gelandang','Penyerang'];
+const CFG={
+ key:'paket_ssb_v1',judul:'Data Klub - Portal Akademi Sepak Bola',sheetUtama:'Klub',
+ produk:'Portal Akademi Sepak Bola',produkPendek:'Portal klub',klien:'Klub',jabDefault:'Pemilik',
+ tables:{
+  pelatih:{unit:'pelatih/pengurus',cols:[{ph:'Nama lengkap'},{opts:['Pelatih Kepala','Asisten Pelatih','Pengurus/Admin','Manajer']},{type:'tel',ph:'+62 ...'}],start:[['','Pelatih Kepala',''],['','Asisten Pelatih','']]},
+  pemain:{unit:'pemain',cols:[{ph:'Nama'},{type:'tel',ph:'+62 ...'},{type:'date'},{opts:POS},{ph:'mis. U-12'}],start:[null,null,null]}
+ },
+ wajib:[['nama','Nama klub'],['alamat','Alamat'],['kabupaten','Kabupaten/Kota'],['wakil','Nama pemilik/ketua'],['wakil_wa','WhatsApp pemilik/ketua'],['iuran','Iuran bulanan'],['pengisi','Nama pengisi']],
+ wajibTabel:[['pelatih','Minimal satu pelatih'],['pemain','Daftar pemain (tab 3)']],
+ label:{nama:'Nama klub',singkat:'Nama singkat',berdiri:'Tahun berdiri',alamat:'Alamat',kecamatan:'Kecamatan',kabupaten:'Kabupaten/Kota',provinsi:'Provinsi',email:'Email',sosmed:'Media sosial',wakil:'Pemilik/Ketua',wakil_jab:'Jabatan',wakil_wa:'WhatsApp pemilik/ketua',iuran:'Iuran bulanan (Rp)',tempo_iuran:'Jatuh tempo iuran (tanggal)',daftar:'Uang pendaftaran (Rp)',cara_bayar:'Cara bayar',rek_klub:'Rekening klub',jadwal:'Jadwal latihan',catatan:'Catatan',pengisi:'Nama pengisi',tglisi:'Tanggal pengisian'},
+ chipLabel:{ku:'Kelompok umur',fitur:'Fitur portal',berkas:'Berkas disiapkan'},
+ sheets:()=>[
+  ['Pelatih',[['Nama','Peran','WhatsApp'],...barisIsi('pelatih')],[32,20,20]],
+  ['Pemain',[['Nama','HP orang tua','Tanggal lahir','Posisi','Kelompok umur'],...barisIsi('pemain')],[28,22,14,14,14]]],
+ alur:(f,d)=>{d(1,f.pen_nama&&f.pen_wa&&f.h_setup);d(3,f.nama&&f.wakil&&f.iuran);d(4,barisIsi('pemain').length>0);d(5,f.h_tglkontrak);d(6,barisIsi('pemain').length>0&&f.nama&&state.setuju)},
+ ctx:()=>({pemainN:barisIsi('pemain').length,pelatihN:barisIsi('pelatih').length}),
+ pengantar:'Portal berjalan di peramban HP maupun laptop tanpa perlu dipasang, memakai Google Sheets milik klub sebagai penyimpanan data, dan sudah dipakai oleh akademi sepak bola lain.',
+ cakupan:c=>['Login pemain/orang tua dengan nomor HP dan PIN; saudara dengan nomor yang sama masuk dalam satu akun keluarga.','Pendaftaran pemain baru dengan pernyataan status klub; pemain yang masih terdaftar di klub lain ditolak otomatis dan pendaftaran lain menunggu persetujuan pelatih.','Dasbor pelatih: pencatatan iuran bulanan, status lunas per pemain, total terkumpul dan tunggakan.','Pengingat iuran lewat WhatsApp dengan pesan otomatis, satu pesan untuk pemain bersaudara.','Halaman pemain: status iuran bulan ini, riwayat 6 bulan, dan tombol hubungi pelatih.'],
+ setupKet:'Penyesuaian nama, logo, dan warna klub; pemuatan daftar pemain; pengaturan iuran; PIN pelatih; pelatihan singkat 1 sesi',
+ bulanKet:'Perbaikan kesalahan, bantuan pemakaian, penambahan pemain dan penyesuaian kecil',
+ catatanBiaya:'Pengingat dikirim lewat WhatsApp milik pelatih sendiri, sehingga tidak ada biaya pesan. Penyimpanan data di Google Sheets dan hosting di GitHub Pages tanpa biaya bulanan tambahan.',
+ lingkup:'setup portal, pemuatan daftar pemain, pengaturan iuran dan PIN pelatih, satu sesi pelatihan, dan pemeliharaan',
+ kepemilikan:'Kode aplikasi tetap milik Pihak Pertama. Pihak Kedua memperoleh hak pakai non-eksklusif selama perjanjian berlaku. Seluruh data pemain, iuran, dan akun adalah milik Pihak Kedua, dan Pihak Kedua boleh mengunduhnya kapan saja.',
+ pasalData:'Data disimpan di Google Sheets milik Pihak Kedua. Pihak Kedua menjamin data pemain, termasuk pemain di bawah umur, dikumpulkan dengan sepengetahuan orang tua/wali. Pihak Pertama memakai data hanya untuk menjalankan perjanjian ini, tidak menyebarkannya, dan menghapus salinan yang dimilikinya saat perjanjian berakhir, sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi. Pihak Kedua menjaga kerahasiaan PIN pelatih dan tidak membagikannya kepada pihak yang tidak berwenang.',
+ bast:c=>['Portal klub dapat dibuka dari HP dan laptop melalui alamat yang diserahkan',`Daftar ${c.pemainN||'..'} pemain telah dimuat dan dapat masuk dengan nomor HP`,'Nama, logo, iuran, jatuh tempo, dan nomor WhatsApp pelatih telah sesuai','Pihak Kedua telah mencoba menandai lunas, mengirim pengingat WhatsApp, dan menyetujui pendaftaran baru','Pelatihan penggunaan 1 sesi telah dilaksanakan','PIN pelatih awal telah diganti oleh Pihak Kedua']
+};
+
+/* ---------- tempel dari WhatsApp ---------- */
+function pecahBaris(t){const m=t.match(/(\+?\d[\d\s\-().]{7,}\d)/);if(!m)return null;
+  const nama=norm(t.replace(m[1],'').replace(/^[\d.\-\s)]+/,'').replace(/[:,;\-–]+$/,''));
+  return nama?[nama,norm(m[1]),'','','']:null}
+function prosesTempel(ganti){const rows=[],gagal=[];
+  $('#tempel').value.split(/\n/).map(x=>x.trim()).filter(Boolean).forEach(l=>{const r=pecahBaris(l);r?rows.push(r):gagal.push(l)});
+  if(!rows.length){toast('Tidak ada baris yang berisi nama dan nomor HP.');return}
+  const lama=ganti?[]:barisIsi('pemain');isiTabel('pemain',[...lama,...rows]);simpan();
+  $('#hasil-tempel').innerHTML=`<div class="note ok">${rows.length} pemain ditambahkan.</div>`+(gagal.length?`<div class="note bad">Baris tanpa nomor HP dilewati:<br>${gagal.map(esc).join('<br>')}</div>`:'');
+  $('#tempel').value=''}
+/* ---------- impor Excel ---------- */
+const dig=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('0'))d='62'+d.slice(1);return d};
+function tglX(v){if(v instanceof Date&&!isNaN(v)){const d=new Date(v.getTime()+12*3600*1000);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')}
+  const t=norm(v);let m=t.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+  m=t.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;return ''}
+$('#f-pemain').onchange=async e=>{const file=e.target.files[0];if(!file)return;
+  try{if(typeof XLSX==='undefined')throw new Error('Library Excel belum termuat (perlu internet).');
+    const wb=XLSX.read(new Uint8Array(await file.arrayBuffer()),{type:'array',cellDates:true});
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:true});
+    let hi=-1,c={};
+    for(let i=0;i<Math.min(10,rows.length);i++){const h=rows[i].map(x=>norm(x).toUpperCase());const ni=h.findIndex(x=>/^NAMA/.test(x)&&!/AYAH|IBU|WALI|ORANG/.test(x));
+      if(ni>=0){hi=i;c.nama=ni;h.forEach((x,j)=>{if(c.hp===undefined&&/(HP|WA|WHATSAPP|TELP|TELEPON|NOMOR|NO\.?\s*HP)/.test(x)&&j!==ni)c.hp=j;if(/LAHIR/.test(x)&&!/TEMPAT/.test(x))c.tgl=j;if(/POSISI/.test(x))c.pos=j;if(/(KELOMPOK|^KU$|UMUR)/.test(x))c.ku=j});break}}
+    if(hi<0)throw new Error('Kolom "Nama" tidak ditemukan di 10 baris pertama.');
+    const out=rows.slice(hi+1).filter(r=>norm(r[c.nama])).map(r=>[norm(r[c.nama]),c.hp!==undefined?norm(r[c.hp]):'',c.tgl!==undefined?tglX(r[c.tgl]):'',c.pos!==undefined&&POS.includes(norm(r[c.pos]))?norm(r[c.pos]):'',c.ku!==undefined?norm(r[c.ku]):'']);
+    isiTabel('pemain',[...barisIsi('pemain'),...out]);simpan();
+    $('#hasil-excel').innerHTML=`<div class="note ok">${out.length} pemain diimpor dari sheet "${esc(wb.SheetNames[0])}".${c.hp===undefined?' Kolom nomor HP tidak ditemukan; isi manual di tabel.':''}</div>`}
+  catch(err){$('#hasil-excel').innerHTML=`<div class="note bad">${esc(err.message)}</div>`}
+  e.target.value=''};
+/* ---------- info saudara ---------- */
+const simpanAsli=simpan;
+simpan=function(){simpanAsli();const g={};barisIsi('pemain').forEach(r=>{const d=dig(r[1]);if(d.length>=9)(g[d]=g[d]||[]).push(r[0])});
+  const s=Object.values(g).filter(x=>x.length>1);const el=$('#saudara-info');
+  el.innerHTML=s.length?`<b>Terdeteksi bersaudara (satu nomor HP):</b> ${s.map(x=>esc(x.join(' & '))).join(', ')}. Mereka masuk dalam satu akun keluarga dan menerima satu pesan pengingat.`:'Pemain dengan nomor HP yang sama otomatis dianggap bersaudara.'};
+</script>
+<script>muat();</script>
+</body></html>

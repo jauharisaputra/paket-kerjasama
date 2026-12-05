@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paket Kerja Sama Website Usaha & Layanan</title>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="paket-inti.css">
+<style>
+.back{display:inline-block;color:#c3cdea;font-size:13px;text-decoration:none;margin-bottom:8px}.back:hover{color:#fff}
+code{background:#eef1f8;padding:1px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a class="back" href="./">&larr; Semua paket kerja sama</a>
+<h1>Paket Kerja Sama Website Usaha &amp; Layanan</h1>
+<p>Formulir usaha, daftar layanan dan produk, surat penawaran, kontrak, berita acara, dan kuitansi dalam satu tempat.</p>
+<nav id="nav">
+<button data-t="mulai" class="on">1. Mulai</button><button data-t="form">2. Formulir Usaha</button><button data-t="data">3. Layanan &amp; Produk</button><button data-t="dok">4. Dokumen</button><button data-t="ekspor">5. Ekspor</button>
+</nav></div></header>
+<main>
+
+<div class="tab on" id="tab-mulai">
+<section class="card"><h2><span>&#9733;</span>Alur Kerja Sama</h2><p class="h">Ikuti urut dari atas. Tanda centang muncul otomatis saat bagian terisi.</p>
+<ol class="steps" id="alur"><li id="a1">Isi pengaturan penyedia dan harga di bawah (sekali saja, tersimpan di perangkat ini).</li>
+<li id="a2">Di tab <b>4. Dokumen</b>, cetak <b>Surat Penawaran</b> untuk pemilik usaha.</li>
+<li id="a3">Pemilik setuju: isi <b>Formulir Usaha</b> (tab 2) dan pilih halaman yang diinginkan.</li>
+<li id="a4">Isi <b>daftar layanan dan produk</b> beserta harganya (tab 3).</li>
+<li id="a5">Cetak <b>Kontrak</b> (tab 4), tanda tangan, terima <b>uang muka</b>, lalu cetak <b>Kuitansi</b>.</li>
+<li id="a6">Unduh <b>Paket Data</b> (tab 5), siapkan website, lalu serah terima dengan <b>Berita Acara</b>.</li></ol></section>
+
+<section class="card"><h2><span>1</span>Pengaturan Penyedia Jasa</h2><p class="h">Muncul di kop surat, kontrak, dan kuitansi. Bila sudah diisi di paket lain pada situs ini, isian diambil otomatis.</p>
+<div class="grid">
+<div><label class="req">Nama</label><input type="text" data-k="pen_nama" value="Jauhari Saputra"></div>
+<div><label>Sebutan usaha / keterangan</label><input type="text" data-k="pen_usaha" value="Jasa Pembuatan Aplikasi Web Sekolah, Klub &amp; Usaha"></div>
+<div style="grid-column:1/-1"><label>Alamat penyedia</label><input type="text" data-k="pen_alamat" value="Tebas, Kabupaten Sambas, Kalimantan Barat"></div>
+<div><label>Pekerjaan (untuk kontrak)</label><input type="text" data-k="pen_kerja" placeholder="mis. Guru / Pengembang Aplikasi Web"></div>
+<div><label class="req">Nomor WhatsApp</label><input type="tel" data-k="pen_wa"></div>
+<div><label>Email</label><input type="email" data-k="pen_email"></div>
+<div><label>Bank &amp; nomor rekening</label><input type="text" data-k="pen_rek" placeholder="mis. BRI 1234-56-789012-34-5"></div>
+<div><label>Atas nama rekening</label><input type="text" data-k="pen_rekan" placeholder="Jauhari Saputra"></div>
+<div><label>Kota penulisan surat</label><input type="text" data-k="pen_kota" value="Tebas"></div>
+</div></section>
+
+<section class="card"><h2><span>2</span>Harga &amp; Ketentuan</h2><p class="h">Angka ini masuk otomatis ke penawaran, kontrak, dan kuitansi.</p>
+<div class="grid">
+<div><label>Biaya setup (Rp)</label><input type="number" data-k="h_setup" value="2500000"></div>
+<div><label>Pemeliharaan per bulan (Rp)</label><input type="number" data-k="h_bulan" value="150000"></div>
+<div><label>Fitur tambahan per fitur (Rp)</label><input type="number" data-k="h_fitur" value="300000"></div>
+<div><label>Uang muka (%)</label><input type="number" data-k="h_dp" value="50"></div>
+<div><label>Waktu pengerjaan (hari kerja)</label><input type="number" data-k="h_hari" value="10"></div>
+<div><label>Masa berlaku penawaran (hari)</label><input type="number" data-k="h_berlaku" value="30"></div>
+<div><label>Jatuh tempo bayar bulanan (tanggal)</label><input type="number" data-k="h_tempo" value="5"></div>
+<div><label>Batas keterlambatan bayar (hari)</label><input type="number" data-k="h_telat" value="30"></div>
+<div><label>Respon perbaikan (hari kerja)</label><input type="number" data-k="h_respon" value="2"></div>
+<div><label>Masa perjanjian (bulan)</label><input type="number" data-k="h_masa" value="12"></div>
+<div><label>Kanal laporan masalah</label><input type="text" data-k="h_kanal" value="WhatsApp"></div>
+<div><label>Pengadilan sengketa</label><input type="text" data-k="h_pn" value="Pengadilan Negeri Sambas"></div>
+<div><label>Nomor surat penawaran</label><input type="text" data-k="h_nosurat" placeholder="001/PNW/XII/2026"></div>
+<div><label>Nomor kontrak</label><input type="text" data-k="h_nokontrak" placeholder="001/KTR/XII/2026"></div>
+<div><label>Tanggal surat</label><input type="date" data-k="h_tglsurat"></div>
+<div><label>Tanggal kontrak / serah terima</label><input type="date" data-k="h_tglkontrak"></div>
+</div>
+<div class="note">Harga di atas hanya contoh awal. Sesuaikan dengan hasil hitungan Bapak. Pengaturan ini tidak dikirim ke mana pun; tersimpan di browser ini.</div></section>
+</div>
+
+<div class="tab" id="tab-form">
+<div class="note noprint" style="margin:0 0 16px">Isi bagian yang diketahui; kolom bertanda <b style="color:#c62828">*</b> wajib. Isian tersimpan otomatis di browser ini.</div>
+<section class="card"><h2><span>1</span>Identitas Usaha</h2><p class="h">Muncul di kepala website, tombol WhatsApp, dan kontrak.</p>
+<div class="grid">
+<div><label class="req">Nama usaha</label><input type="text" data-k="nama" placeholder="mis. Borneo Inspired"></div>
+<div><label class="req">Bidang usaha</label><input type="text" data-k="bidang" placeholder="mis. Konsultasi & solusi air bersih"></div>
+<div><label>Slogan / kalimat utama</label><input type="text" data-k="slogan" placeholder="mis. Air bersih itu hak. Solusinya kami bantu."></div>
+<div style="grid-column:1/-1"><label class="req">Alamat usaha</label><input type="text" data-k="alamat"></div>
+<div><label class="req">Kabupaten / Kota</label><input type="text" data-k="kabupaten"></div>
+<div><label>Area layanan</label><input type="text" data-k="area" placeholder="mis. Kalimantan Barat; online seluruh Indonesia"></div>
+<div><label>Jam operasional</label><input type="text" data-k="jam" placeholder="Senin–Sabtu, 08.00–17.00 WIB"></div>
+<div><label class="req">Nama pemilik (penanda tangan kontrak)</label><input type="text" data-k="wakil"></div>
+<div><label>Jabatan</label><select data-k="wakil_jab"><option>Pemilik</option><option>Direktur</option><option>Manajer</option></select></div>
+<div><label class="req">WhatsApp usaha (tujuan chat pelanggan)</label><input type="tel" data-k="wa"></div>
+<div><label>Email usaha</label><input type="email" data-k="email"></div>
+<div><label>YouTube / Instagram / Facebook / TikTok</label><input type="text" data-k="sosmed"></div>
+<div style="grid-column:1/-1"><label>Cerita singkat usaha (untuk bagian "Tentang kami")</label><textarea rows="3" data-k="tentang"></textarea></div>
+</div></section>
+
+<section class="card"><h2><span>2</span>Halaman &amp; Fitur Website</h2><p class="h">Fitur bertanda (tambahan) dihitung sebagai fitur tambahan.</p>
+<div class="chips" data-c="halaman">
+<label><input type="checkbox" value="Beranda + tombol WhatsApp" checked> Beranda + tombol WhatsApp</label>
+<label><input type="checkbox" value="Daftar layanan & biaya" checked> Layanan &amp; biaya</label>
+<label><input type="checkbox" value="Katalog produk + daftar penawaran" checked> Katalog produk</label>
+<label><input type="checkbox" value="Form booking/konsultasi tersimpan ke Google Sheets" checked> Form booking</label>
+<label><input type="checkbox" value="Cek status booking/pesanan dengan kode" checked> Cek status</label>
+<label><input type="checkbox" value="Halaman admin untuk mengelola booking & pesanan" checked> Halaman admin</label>
+<label><input type="checkbox" value="FAQ" checked> FAQ</label>
+<label><input type="checkbox" value="Tentang kami" checked> Tentang kami</label>
+<label><input type="checkbox" value="Diagnosa/cek masalah interaktif (fitur tambahan)"> Diagnosa interaktif <small>(tambahan)</small></label>
+<label><input type="checkbox" value="Galeri foto/video proyek (fitur tambahan)"> Galeri proyek <small>(tambahan)</small></label>
+<label><input type="checkbox" value="Testimoni pelanggan (fitur tambahan)"> Testimoni <small>(tambahan)</small></label>
+<label><input type="checkbox" value="Artikel/blog (fitur tambahan)"> Artikel / blog <small>(tambahan)</small></label>
+<label><input type="checkbox" value="Notifikasi email setiap ada booking (fitur tambahan)"> Notifikasi email <small>(tambahan)</small></label>
+</div></section>
+
+<section class="card"><h2><span>3</span>Pembayaran, Alamat Website &amp; Tampilan</h2>
+<div class="grid">
+<div style="grid-column:1/-1"><label>Info pembayaran untuk pelanggan</label><input type="text" data-k="bank" placeholder="mis. BRI 1234-56-789012-34-5 a.n. ..."></div>
+<div><label>Alamat website yang diinginkan</label><input type="text" data-k="domain" placeholder="mis. namausaha.github.io atau namausaha.com"></div>
+<div><label>Warna utama / gaya</label><input type="text" data-k="warna" placeholder="mis. biru laut & hijau, kesan alami"></div>
+<div style="grid-column:1/-1"><label>Website contoh yang disukai (opsional)</label><input type="text" data-k="contoh"></div>
+</div>
+<div class="note">Website standar memakai alamat gratis GitHub Pages. Domain sendiri (.com, .id) dibeli atas nama pelanggan dan biayanya ditanggung pelanggan.</div></section>
+
+<section class="card"><h2><span>4</span>Berkas yang Perlu Dikirim</h2><p class="h">Kirim terpisah lewat WhatsApp atau email. Centang yang sudah disiapkan.</p>
+<div class="chips" data-c="berkas">
+<label><input type="checkbox" value="Logo usaha (PNG/JPG)"> Logo usaha</label>
+<label><input type="checkbox" value="Foto produk"> Foto produk</label>
+<label><input type="checkbox" value="Foto pemilik/tim (opsional)"> Foto pemilik / tim</label>
+<label><input type="checkbox" value="Foto proyek/hasil kerja"> Foto proyek</label>
+<label><input type="checkbox" value="Daftar pertanyaan yang sering diajukan pelanggan"> Daftar FAQ</label>
+</div></section>
+
+<section class="card"><h2><span>5</span>Persetujuan &amp; Catatan</h2>
+<div><label>Catatan atau permintaan khusus</label><textarea rows="3" data-k="catatan" placeholder="mis. bahasa yang dipakai, layanan khusus musiman, target selesai"></textarea></div>
+<label style="display:flex;gap:8px;align-items:flex-start;margin:14px 0 0;font-weight:500"><input type="checkbox" id="setuju" style="margin-top:3px"> Saya pemilik/wakil usaha dan menyetujui data pada formulir ini dipakai untuk membuat website usaha kami. Harga dan informasi yang saya berikan benar dan boleh ditampilkan kepada publik.</label>
+<div class="grid" style="margin-top:12px">
+<div><label class="req">Nama pengisi</label><input type="text" data-k="pengisi"></div>
+<div><label>Tanggal pengisian</label><input type="date" data-k="tglisi"></div>
+</div></section>
+</div>
+
+<div class="tab" id="tab-data">
+<section class="card"><h2><span>A</span>Layanan / Paket Jasa</h2><p class="h">Mis. konsultasi, survei, pemasangan. Harga 0 akan tampil sebagai "Gratis". Fitur dipisah titik koma.</p>
+<div class="tw"><table class="t" id="t-layanan"><thead><tr><th>Nama layanan</th><th>Harga (Rp)</th><th>Satuan</th><th>Durasi</th><th>Rincian (pisah ;)</th><th>Metode</th><th>Unggulan</th><th></th></tr></thead><tbody></tbody></table></div>
+<p style="margin:10px 0 0"><button class="b2" type="button" onclick="tambahBaris('layanan')">+ Tambah layanan</button> <span class="small" id="sum-layanan"></span></p></section>
+
+<section class="card"><h2><span>B</span>Produk</h2><p class="h">Kosongkan bila usaha hanya menjual jasa. Harga boleh harga mulai.</p>
+<div class="tw"><table class="t" id="t-produk"><thead><tr><th>Nama produk</th><th>Kategori</th><th>Harga (Rp)</th><th>Satuan</th><th>Deskripsi singkat</th><th>Unggulan</th><th></th></tr></thead><tbody></tbody></table></div>
+<p style="margin:10px 0 0"><button class="b2" type="button" onclick="tambahBaris('produk')">+ Tambah produk</button> <button class="b2" type="button" onclick="tambahBaris('produk',5)">+ 5 baris</button> <span class="small" id="sum-produk"></span></p></section>
+
+<section class="card"><h2><span>C</span>Pertanyaan yang Sering Diajukan</h2><p class="h">Opsional. Satu pertanyaan per baris.</p>
+<div class="tw"><table class="t" id="t-faq"><thead><tr><th>Pertanyaan</th><th>Jawaban</th><th></th></tr></thead><tbody></tbody></table></div>
+<p style="margin:10px 0 0"><button class="b2" type="button" onclick="tambahBaris('faq')">+ Tambah pertanyaan</button> <span class="small" id="sum-faq"></span></p></section>
+</div>
+
+<div class="tab" id="tab-dok">
+<div id="dok-bar" class="card noprint" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+<label style="margin:0">Dokumen:</label>
+<select id="dok-pilih" style="width:auto"><option value="penawaran">Surat Penawaran</option><option value="kontrak">Perjanjian Jasa (Kontrak)</option><option value="bast">Berita Acara Serah Terima</option><option value="kuitansi">Kuitansi</option></select>
+<select id="kw-jenis" style="width:auto" class="hide"><option value="dp">Uang muka setup</option><option value="lunas">Pelunasan setup</option><option value="bulan">Pemeliharaan 1 bulan</option><option value="fitur">Fitur tambahan</option></select>
+<button class="b1" type="button" onclick="window.print()">Cetak / Simpan PDF</button>
+<span class="small">Bagian kuning belum diisi (tidak tercetak berwarna). Pada dialog cetak, pilih "Simpan sebagai PDF" dan matikan "Header dan footer".</span>
+</div>
+<div id="dok-area"></div>
+</div>
+
+<div class="tab" id="tab-ekspor">
+<section class="card"><h2><span>&#8681;</span>Paket Data</h2><p class="h">Berkas yang diserahkan ke pengembang untuk menyiapkan aplikasi.</p>
+<div id="ringkas"></div>
+<p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button class="b1" type="button" onclick="unduhExcel()">Unduh Paket Data (Excel)</button><button class="b2" type="button" onclick="unduhJson()">Unduh Cadangan Formulir (JSON)</button><label class="b2" style="display:inline-flex;align-items:center;margin:0;padding:9px 14px;border-radius:8px;cursor:pointer;font-size:14px">Muat Cadangan (JSON)<input type="file" accept=".json" hidden onchange="this.files[0]&&muatJson(this.files[0])"></label><button class="b2" type="button" onclick="hapusDraft()">Kosongkan semua isian</button></p>
+<div class="note">Excel berisi sheet <b>Usaha</b>, <b>Layanan</b>, <b>Produk</b>, dan <b>FAQ</b>. Sheet Layanan dan Produk memakai susunan kolom yang sama dengan sheet di Google Sheets website (ID, Nama, Harga, Satuan, ..., Unggulan, Aktif), jadi bisa langsung disalin ke database website.</div>
+</section>
+</div>
+</main>
+<div id="toast"></div>
+<script src="paket-inti.js"></script>
+<script>
+const YT=['TIDAK','YA'];
+const CFG={
+ key:'paket_usaha_v1',judul:'Data Usaha - Website Usaha & Layanan',sheetUtama:'Usaha',
+ produk:'Website Usaha & Layanan',produkPendek:'Website',klien:'Usaha',jabDefault:'Pemilik',
+ tables:{
+  layanan:{unit:'layanan',cols:[{ph:'mis. Konsultasi Dasar'},{type:'number',ph:'0'},{ph:'per sesi'},{ph:'60 menit'},{ph:'Video call; Laporan PDF'},{opts:['Online','Kunjungan','Online & Kunjungan']},{opts:YT}],start:[null,null]},
+  produk:{unit:'produk',cols:[{ph:'Nama produk'},{ph:'mis. Filter Air'},{type:'number'},{ph:'unit / paket / mulai dari'},{ph:'Kegunaan singkat'},{opts:YT}],start:[null,null,null]},
+  faq:{unit:'FAQ',cols:[{ph:'Pertanyaan'},{ph:'Jawaban'}],start:[null]}
+ },
+ wajib:[['nama','Nama usaha'],['bidang','Bidang usaha'],['alamat','Alamat'],['kabupaten','Kabupaten/Kota'],['wakil','Nama pemilik'],['wa','WhatsApp usaha'],['pengisi','Nama pengisi']],
+ wajibTabel:[['layanan','Minimal satu layanan (tab 3)']],
+ label:{nama:'Nama usaha',bidang:'Bidang usaha',slogan:'Slogan',alamat:'Alamat',kabupaten:'Kabupaten/Kota',area:'Area layanan',jam:'Jam operasional',wakil:'Pemilik',wakil_jab:'Jabatan',wa:'WhatsApp usaha',email:'Email',sosmed:'Media sosial',tentang:'Tentang usaha',bank:'Info pembayaran',domain:'Alamat website',warna:'Warna/gaya',contoh:'Website contoh',catatan:'Catatan',pengisi:'Nama pengisi',tglisi:'Tanggal pengisian'},
+ chipLabel:{halaman:'Halaman & fitur',berkas:'Berkas disiapkan'},
+ sheets:()=>{const L=barisIsi('layanan'),P=barisIsi('produk');const pad=n=>String(n).padStart(2,'0');
+  return [
+  ['Layanan',[['ID','Nama Paket','Harga','Satuan','Durasi','Fitur (pisahkan dengan ;)','Metode','Populer','Aktif'],...L.map((r,i)=>['L'+pad(i+1),r[0],Number(r[1])||0,r[2],r[3],r[4],r[5],r[6]||'TIDAK','YA'])],[6,32,12,16,14,60,18,9,7]],
+  ['Produk',[['ID','Nama','Kategori','Deskripsi','Harga','Satuan','Ikon','Unggulan','Aktif'],...P.map((r,i)=>['P'+pad(i+1),r[0],r[1],r[4],Number(r[2])||0,r[3],'drop',r[5]||'TIDAK','YA'])],[6,32,20,60,12,14,8,9,7]],
+  ['FAQ',[['Pertanyaan','Jawaban'],...barisIsi('faq')],[50,80]]]},
+ alur:(f,d)=>{d(1,f.pen_nama&&f.pen_wa&&f.h_setup);d(3,f.nama&&f.wakil&&f.wa);d(4,barisIsi('layanan').length>0);d(5,f.h_tglkontrak);d(6,barisIsi('layanan').length>0&&f.nama&&state.setuju)},
+ ctx:()=>({layananN:barisIsi('layanan').length,produkN:barisIsi('produk').length}),
+ pengantar:'Website tampil rapi di HP maupun laptop, memakai Google Sheets milik usaha sebagai database sehingga harga dan produk mudah diubah sendiri, dan setiap booking pelanggan tersimpan rapi lengkap dengan kode untuk cek status.',
+ cakupan:c=>['Halaman utama dengan tombol chat WhatsApp langsung ke nomor usaha.','Daftar layanan dan biaya, serta katalog produk dengan fitur "minta penawaran".','Form booking/konsultasi yang tersimpan ke Google Sheets, dengan kode booking untuk cek status.','Halaman admin untuk melihat dan memperbarui status booking dan penawaran.','FAQ, tentang usaha, dan tautan media sosial.'],
+ setupKet:'Desain sesuai identitas usaha; pemuatan layanan, produk, dan FAQ; penyambungan Google Sheets; halaman admin; pelatihan singkat 1 sesi',
+ bulanKet:'Perbaikan kesalahan, bantuan pemakaian, pembaruan konten dan penyesuaian kecil',
+ catatanBiaya:'Hosting memakai GitHub Pages dan database Google Sheets tanpa biaya bulanan tambahan. Domain sendiri (.com/.id) bila diinginkan dibeli atas nama pelanggan.',
+ biayaLuar:'Biaya domain sendiri, bila ada, ditanggung Pihak Kedua.',
+ lingkup:'desain dan pembuatan website, pemuatan layanan dan produk, penyambungan database Google Sheets, halaman admin, satu sesi pelatihan, dan pemeliharaan',
+ kepemilikan:'Kode aplikasi tetap milik Pihak Pertama. Pihak Kedua memperoleh hak pakai non-eksklusif selama perjanjian berlaku. Nama usaha, logo, foto, teks, daftar harga, serta seluruh data pelanggan dan booking adalah milik Pihak Kedua, dan Pihak Kedua boleh mengunduhnya kapan saja.',
+ pasalData:'Data booking dan pesanan pelanggan disimpan di Google Sheets milik Pihak Kedua. Pihak Pertama memakai data hanya untuk menjalankan perjanjian ini, tidak menyebarkannya, dan menghapus salinan yang dimilikinya saat perjanjian berakhir, sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi. Pihak Kedua menjaga kerahasiaan kunci admin dan bertanggung jawab atas kebenaran harga dan informasi yang ditampilkan di website.',
+ bast:c=>['Website dapat dibuka dari HP dan laptop melalui alamat yang diserahkan',`${c.layananN||'..'} layanan dan ${c.produkN||'0'} produk telah tampil dengan harga yang benar`,'Tombol WhatsApp terhubung ke nomor usaha','Form booking tersimpan ke Google Sheets dan kode booking dapat dicek statusnya','Halaman admin dapat dibuka dan status booking dapat diperbarui','Pelatihan penggunaan 1 sesi telah dilaksanakan','Kunci admin awal telah diganti oleh Pihak Kedua']
+};
+</script>
+<script>muat();</script>
+</body></html>
