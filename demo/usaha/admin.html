@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>DEMO Admin — Tirta Contoh</title>
+  <meta name="robots" content="noindex">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body{background:#eef2f1}
+    .admin-top{background:var(--ink);color:#fff;padding:1rem 0}
+    .admin-top .container{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+    .login{max-width:380px;margin:12vh auto}
+    .tabs{display:flex;gap:.5rem;margin:1.5rem 0 1rem;flex-wrap:wrap;align-items:center}
+    .tabs button{border:0;background:#fff;padding:.6rem 1.1rem;border-radius:999px;font-weight:700;cursor:pointer;color:var(--muted)}
+    .tabs button.on{background:var(--ink);color:#fff}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin-top:1.5rem}
+    .stat{background:#fff;border-radius:14px;padding:1rem 1.2rem}
+    .stat b{font-family:var(--serif);font-size:1.7rem;color:var(--ink);display:block}
+    .stat span{font-size:.8rem;color:var(--muted)}
+    .tbl-wrap{background:#fff;border-radius:16px;overflow:auto;margin-bottom:3rem}
+    table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:900px}
+    th,td{padding:.7rem .8rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+    th{background:#f7f7f4;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);position:sticky;top:0}
+    td select,td input{border:1px solid var(--line);border-radius:8px;padding:.35rem .5rem;font-size:.82rem;width:100%;min-width:120px}
+    td .small{color:var(--muted);font-size:.78rem;white-space:pre-line}
+    .save{border:0;background:var(--teal);color:#fff;border-radius:8px;padding:.4rem .8rem;font-weight:700;cursor:pointer}
+    .wa-link{color:var(--teal);font-weight:700}
+    #q{border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;margin-left:auto;min-width:220px}
+  </style>
+</head>
+<body>
+  <header class="admin-top"><div class="container"><strong>Tirta Contoh · Admin</strong><button class="btn btn-ghost btn-sm" id="logout" hidden>Keluar</button></div></header>
+
+  <main class="container">
+    <form class="card form login" id="loginForm">
+      <h2 style="font-size:1.6rem">Masuk admin</h2>
+      <label>Kunci admin<input type="password" name="key" required placeholder="Kunci demo: demo123" /></label>
+      <button class="btn btn-primary btn-block">Masuk</button>
+      <p id="loginErr" class="err" hidden></p>
+      <p style="font-size:.85rem;background:#fff6d6;border-radius:8px;padding:.6rem .8rem;margin-top:.6rem"><b>Versi demo</b> &mdash; kunci admin: <code>demo123</code>. Seluruh data fiktif. <a href="index.html">&larr; Kembali ke website</a> &middot; <a href="#" onclick="DEMO_DB.reset();return false">Reset data demo</a></p>
+    </form>
+
+    <section id="panel" hidden>
+      <div class="stats" id="stats"></div>
+      <div class="tabs">
+        <button class="on" data-t="konsultasi">Konsultasi</button>
+        <button data-t="pesanan">Penawaran Produk</button>
+        <button id="refresh" class="btn-sm" title="Muat ulang">⟳ Muat ulang</button>
+        <input id="q" type="search" placeholder="Cari nama / kode / WA…" />
+      </div>
+      <div class="tbl-wrap" id="table"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/config.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

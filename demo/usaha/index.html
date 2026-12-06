@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex">
+  <title>Tirta Contoh — Konsultasi & Solusi Air Bersih Kalimantan</title>
+  <meta name="description" content="Tirta Contoh: konsultasi semua masalah air — air minum, air gambut, sumur, sanitasi & MCK. Produk filter, instalasi pengolahan air, septic biofilter dan depot air minum." />
+  <meta name="theme-color" content="#06283a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C22 18 12 28 12 40a20 20 0 0 0 40 0C52 28 42 18 32 4z' fill='%2314b8a6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div id="demoBar" class="demo-bar" hidden>VERSI DEMO &mdash; usaha &amp; data fiktif. Coba isi form konsultasi atau pesanan, lalu buka <a href="admin.html" style="color:inherit;font-weight:700">halaman admin</a> (kunci <code>demo123</code>).</div>
+
+  <!-- NAVBAR -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand" aria-label="Tirta Contoh">
+        <svg viewBox="0 0 48 48" class="brand-logo" aria-hidden="true">
+          <path d="M24 3C16 15 8 23 8 32a16 16 0 0 0 32 0C40 23 32 15 24 3z" fill="url(#g1)"/>
+          <path d="M17 33c3-7 9-10 15-10-4 3-7 8-8 15-3 0-5-2-7-5z" fill="#ecfeff" opacity=".9"/>
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0369a1"/></linearGradient></defs>
+        </svg>
+        <span><strong>Tirta</strong> Contoh</span>
+      </a>
+      <nav class="menu" id="menu">
+        <a href="#cek">Cek Masalah</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#sawit">Sawit</a>
+        <a href="#harga">Biaya Konsultasi</a>
+        <a href="#produk">Produk</a>
+        <a href="#faq">FAQ</a>
+        <a href="#status">Cek Status</a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartBtn" aria-label="Daftar penawaran">
+          <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.5" r="1.3" fill="currentColor"/><circle cx="17" cy="20.5" r="1.3" fill="currentColor"/></svg>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+        <a href="#booking" class="btn btn-primary btn-sm hide-sm">Konsultasi</a>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="beranda">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Konsultan & penyedia solusi air · Kalimantan</p>
+        <h1>Air bersih itu hak.<br/><em>Solusinya</em> kami bantu.</h1>
+        <p class="lead">Dari air gambut yang coklat, sumur berbau karat, air minum keluarga, sampai septic & MCK — <strong>Tirta Contoh</strong> mendiagnosa masalahnya, merancang sistemnya, dan memasangnya untuk Anda.</p>
+        <div class="hero-cta">
+          <a href="#cek" class="btn btn-primary">Cek masalah air saya</a>
+          <a href="#" class="btn btn-ghost" data-wa="Halo Tirta Contoh, saya ingin konsultasi gratis tentang masalah air.">
+            <svg viewBox="0 0 24 24" class="ico"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+            Chat gratis via WhatsApp
+          </a>
+        </div>
+        <ul class="hero-tags">
+          <li>Air gambut</li><li>Sumur bor & gali</li><li>Air minum (RO/UV)</li><li>Air hujan</li><li>Septic & MCK</li><li>Depot air</li><li>Kebun sawit</li>
+        </ul>
+      </div>
+
+      <div class="hero-art reveal" aria-hidden="true">
+        <div class="glass">
+          <div class="glass-water">
+            <svg viewBox="0 0 400 60" preserveAspectRatio="none" class="wave w1"><path d="M0 30 Q50 10 100 30 T200 30 T300 30 T400 30 V60 H0z"/></svg>
+            <svg viewBox="0 0 400 60" preserveAspectRatio="none" class="wave w2"><path d="M0 30 Q50 50 100 30 T200 30 T300 30 T400 30 V60 H0z"/></svg>
+          </div>
+          <div class="bubbles"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="float-card fc1"><span class="dot coklat"></span>Sebelum<br/><small>coklat · pH 4,5</small></div>
+        <div class="float-card fc2"><span class="dot jernih"></span>Sesudah<br/><small>jernih · pH 7</small></div>
+        <div class="float-card fc3">Dirancang sesuai<br/><strong>kondisi air Anda</strong></div>
+      </div>
+    </div>
+    <svg class="hero-bottom" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 60 C240 120 480 0 720 50 S1200 110 1440 40 V120 H0z"/></svg>
+  </section>
+
+  <!-- CEK MASALAH -->
+  <section class="section" id="cek">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Diagnosa cepat · gratis</p>
+        <h2>Apa yang terjadi dengan air Anda?</h2>
+        <p>Pilih satu atau beberapa gejala. Kami tunjukkan kemungkinan penyebab dan solusi yang paling sesuai.</p>
+      </div>
+      <div class="diag reveal">
+        <div class="chips" id="gejalaChips"></div>
+        <div class="diag-result" id="diagResult">
+          <div class="diag-empty">
+            <svg viewBox="0 0 64 64"><path d="M32 6C24 18 14 27 14 38a18 18 0 0 0 36 0C50 27 40 18 32 6z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 40a8 8 0 0 0 8 8" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+            <p>Pilih gejala di sebelah kiri untuk melihat hasil diagnosa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN -->
+  <section class="section alt" id="layanan">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Layanan</p>
+        <h2>Satu pintu untuk semua urusan air</h2>
+      </div>
+      <div class="services">
+        <article class="service reveal"><div class="s-ico">💬</div><h3>Konsultasi Masalah Air</h3><p>Diagnosa air minum, air sumur, air gambut, PDAM, hingga air hujan. Online maupun datang ke lokasi.</p></article>
+        <article class="service reveal"><div class="s-ico">🔧</div><h3>Instalasi Pengolahan Air</h3><p>Perancangan dan pemasangan filter, softener, RO, UV, serta sistem pengolahan air rumah & usaha.</p></article>
+        <article class="service reveal"><div class="s-ico">🚽</div><h3>Sanitasi & MCK Sehat</h3><p>Septic tank biofilter, renovasi kamar mandi, saluran pembuangan — aman untuk sumur & lingkungan.</p></article>
+        <article class="service reveal"><div class="s-ico">🧪</div><h3>Uji Kualitas Air</h3><p>Uji cepat TDS, pH & besi di lokasi, serta uji laboratorium lengkap melalui lab mitra.</p></article>
+        <article class="service reveal"><div class="s-ico">🏪</div><h3>Depot Air Minum</h3><p>Paket usaha depot isi ulang: desain, peralatan, instalasi, dan pelatihan operasional.</p></article>
+        <article class="service reveal"><div class="s-ico">♻️</div><h3>Perawatan & Ganti Media</h3><p>Servis berkala, backwash, penggantian cartridge dan media filter agar sistem tetap optimal.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAWIT -->
+  <section class="section sawit" id="sawit">
+    <div class="container">
+      <div class="sawit-head reveal">
+        <div>
+          <p class="eyebrow light">Layanan khusus · Perkebunan sawit</p>
+          <h2>Air yang tepat untuk kebun sawit Anda</h2>
+          <p>Untuk petani mandiri, kebun plasma, koperasi, hingga perusahaan perkebunan, terutama di lahan gambut Kalimantan. Kami bantu dari pembibitan sampai mess karyawan.</p>
+        </div>
+        <div class="sawit-cta">
+          <a href="#booking" class="btn btn-primary" data-book="L06">Booking konsultasi sawit</a>
+          <a href="#" class="btn btn-ghost" data-wa="Halo Tirta Contoh, saya ingin konsultasi soal air untuk kebun sawit.">Tanya via WhatsApp</a>
+        </div>
+      </div>
+      <div class="sawit-grid">
+        <article class="sawit-card reveal"><span>01</span><h3>Tata air lahan gambut</h3><p>Desain kanal, pintu air, dan sekat kanal agar muka air tanah tetap terjaga: kebun tidak banjir saat hujan dan gambut tidak kering saat kemarau.</p></article>
+        <article class="sawit-card reveal"><span>02</span><h3>Air untuk pembibitan</h3><p>Sistem penyiraman pre-nursery dan main nursery yang hemat air, dari sumur, kanal, atau penampungan air hujan.</p></article>
+        <article class="sawit-card reveal"><span>03</span><h3>Kualitas air semprot &amp; pupuk</h3><p>Uji pH, kekeruhan, dan kesadahan air pelarut herbisida dan pupuk cair agar penyemprotan bekerja maksimal.</p></article>
+        <article class="sawit-card reveal"><span>04</span><h3>Air bersih &amp; sanitasi mess</h3><p>Air minum, MCK, dan septic untuk mess karyawan, emplasemen, dan kantor kebun.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HARGA KONSULTASI -->
+  <section class="section" id="harga">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Biaya konsultasi</p>
+        <h2>Mulai gratis, mendalam bila perlu</h2>
+        <p>Pertanyaan awal selalu gratis. Untuk analisis mendalam, survei lokasi, atau uji lab dikenakan biaya yang wajar — dan biaya survei <strong>dipotong dari harga instalasi</strong> bila Anda lanjut bersama kami.</p>
+      </div>
+      <div class="pricing" id="pricing"></div>
+    </div>
+  </section>
+
+  <!-- PRODUK -->
+  <section class="section alt" id="produk">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Produk & paket instalasi</p>
+        <h2>Pilih, masukkan daftar, minta penawaran</h2>
+        <p>Harga di bawah adalah perkiraan awal. Harga final disesuaikan dengan kondisi air, kapasitas, dan lokasi pemasangan.</p>
+      </div>
+      <div class="toolbar reveal">
+        <div class="filters" id="filters"></div>
+        <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="Cari produk…" /></label>
+      </div>
+      <div class="products" id="products"></div>
+    </div>
+  </section>
+
+  <!-- CARA KERJA -->
+  <section class="section" id="proses">
+    <div class="container">
+      <div class="section-head reveal"><p class="eyebrow">Cara kerja</p><h2>Empat langkah menuju air yang layak</h2></div>
+      <ol class="steps">
+        <li class="reveal"><span>01</span><h3>Ceritakan masalahnya</h3><p>Kirim keluhan, foto, atau video air Anda lewat form atau WhatsApp.</p></li>
+        <li class="reveal"><span>02</span><h3>Diagnosa & uji</h3><p>Kami analisis sumber dan kualitas air — online, uji di lokasi, atau uji lab.</p></li>
+        <li class="reveal"><span>03</span><h3>Rancangan & RAB</h3><p>Anda menerima rekomendasi sistem dan rincian biaya yang transparan.</p></li>
+        <li class="reveal"><span>04</span><h3>Pasang & rawat</h3><p>Instalasi oleh tim kami, uji hasil, lalu pendampingan perawatan.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section class="section about" id="tentang">
+    <div class="container about-grid">
+      <div class="about-badge reveal">
+        <div class="avatar">F</div>
+        <p class="owner"><strong id="ownerName">Pak Budi</strong><br/><small>Pendiri & konsultan</small></p>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow light">Tentang kami</p>
+        <h2>Lahir dari air Kalimantan</h2>
+        <p>Tirta Contoh dirintis oleh <strong class="owner-inline">Pak Budi</strong> dari satu kenyataan sederhana: banyak rumah, sekolah, dan usaha di Kalimantan masih bergulat dengan air gambut, sumur berkarat, dan sanitasi yang belum sehat. Kami percaya setiap masalah air punya solusi yang tepat — asalkan diagnosanya benar.</p>
+        <ul class="values">
+          <li><strong>Diagnosa dulu, jual kemudian.</strong> Kami tidak merekomendasikan alat sebelum tahu kondisi air Anda.</li>
+          <li><strong>Harga transparan.</strong> RAB tertulis, tanpa biaya tersembunyi.</li>
+          <li><strong>Paham kondisi lokal.</strong> Sistem dirancang untuk tanah gambut, air payau, dan musim kemarau.</li>
+        </ul>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="btn btn-yt"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1-5.4 3.1z"/></svg> Tonton video kami di YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container narrow">
+      <div class="section-head reveal"><p class="eyebrow">FAQ</p><h2>Pertanyaan yang sering diajukan</h2></div>
+      <div class="faq">
+        <details class="reveal"><summary>Apakah konsultasi benar-benar gratis?</summary><p>Ya. Konsultasi Dasar lewat WhatsApp atau form tidak dipungut biaya. Biaya hanya berlaku untuk konsultasi mendalam (video call terjadwal + laporan tertulis), survei lokasi, uji lab, dan konsultan proyek.</p></details>
+        <details class="reveal"><summary>Bagaimana cara membayar konsultasi berbayar?</summary><p>Setelah booking, Anda mendapat kode booking dan info transfer. Kirim bukti transfer lewat WhatsApp; status pembayaran dapat dicek di menu Cek Status.</p></details>
+        <details class="reveal"><summary>Apakah biaya survei hangus jika saya tidak jadi pasang?</summary><p>Biaya survei menjadi biaya analisis dan RAB yang tetap menjadi milik Anda. Jika Anda lanjut instalasi bersama kami, biaya survei dipotong dari total instalasi.</p></details>
+        <details class="reveal"><summary>Apakah bisa mengatasi air gambut yang coklat dan asam?</summary><p>Bisa. Air gambut umumnya membutuhkan kombinasi penetral pH, koagulasi/penjernihan, dan karbon aktif. Konfigurasinya tergantung tingkat warna dan keasaman, karena itu kami sarankan uji air terlebih dahulu.</p></details>
+        <details class="reveal"><summary>Area mana saja yang dilayani?</summary><p>Konsultasi online melayani seluruh Indonesia. Survei dan instalasi diprioritaskan untuk wilayah Kalimantan Barat; luar area dapat didiskusikan dengan biaya transport menyesuaikan.</p></details>
+        <details class="reveal"><summary>Apakah ada garansi?</summary><p>Setiap instalasi disertai garansi pemasangan dan garansi produk sesuai ketentuan pabrikan. Detailnya tercantum di penawaran tertulis.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="section alt" id="booking">
+    <div class="container booking-grid">
+      <div class="reveal">
+        <p class="eyebrow">Booking konsultasi</p>
+        <h2>Ceritakan masalah air Anda</h2>
+        <p>Isi form ini, kami akan menghubungi Anda melalui WhatsApp untuk konfirmasi jadwal. Data tersimpan aman dan hanya digunakan untuk layanan ini.</p>
+        <div class="contact-card">
+          <p><span>📍</span><span id="infoAlamat">Kalimantan Barat</span></p>
+          <p><span>🕗</span><span id="infoJam">Senin–Sabtu, 08.00–17.00 WIB</span></p>
+          <p><span>📱</span><a href="#" data-wa="Halo Tirta Contoh, saya ingin bertanya." id="infoWa">WhatsApp</a></p>
+          <p><span>▶️</span><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></p>
+        </div>
+      </div>
+
+      <form class="form card reveal" id="bookingForm" novalidate>
+        <div class="grid2">
+          <label>Nama lengkap*<input name="nama" required maxlength="80" /></label>
+          <label>No. WhatsApp*<input name="wa" required inputmode="tel" placeholder="08xxxxxxxxxx" maxlength="20" /></label>
+        </div>
+        <div class="grid2">
+          <label>Email <small>(opsional)</small><input name="email" type="email" maxlength="100" /></label>
+          <label>Kota / Kecamatan<input name="kota" maxlength="100" placeholder="mis. Sambas" /></label>
+        </div>
+        <label>Alamat lokasi <small>(untuk survei)</small><input name="alamat" maxlength="300" /></label>
+        <div class="grid2">
+          <label>Sumber air
+            <select name="sumber">
+              <option>Sumur bor</option><option>Sumur gali</option><option>Air gambut / parit</option><option>PDAM</option>
+              <option>Air hujan</option><option>Sungai</option><option>Kanal / parit kebun</option><option>Lainnya</option>
+            </select>
+          </label>
+          <label>Paket konsultasi*<select name="paketId" id="paketSelect" required></select></label>
+        </div>
+        <fieldset>
+          <legend>Gejala yang dialami</legend>
+          <div class="checks" id="gejalaChecks"></div>
+        </fieldset>
+        <label>Ceritakan lebih detail<textarea name="keterangan" rows="4" maxlength="1000" placeholder="Sejak kapan, untuk kebutuhan apa (minum/mandi/usaha), berapa orang penghuni…"></textarea></label>
+        <div class="grid2">
+          <label>Metode
+            <select name="metode"><option>Online (video call / WA)</option><option>Kunjungan ke lokasi</option></select>
+          </label>
+          <label>Jadwal yang diinginkan<input name="jadwal" type="datetime-local" /></label>
+        </div>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="total-line" id="bookingTotal"></div>
+        <button class="btn btn-primary btn-block" type="submit">Kirim booking</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CEK STATUS -->
+  <section class="section" id="status">
+    <div class="container narrow">
+      <div class="section-head reveal"><p class="eyebrow">Cek status</p><h2>Lacak booking & penawaran</h2></div>
+      <form class="status-form card reveal" id="statusForm">
+        <input name="kode" placeholder="Kode (mis. BI-261204-AB12)" required />
+        <input name="wa" placeholder="No. WhatsApp" required inputmode="tel" />
+        <button class="btn btn-primary" type="submit">Cek</button>
+      </form>
+      <div id="statusResult" class="status-result"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="brand-foot"><strong>Tirta</strong> Contoh</p>
+        <p>Konsultasi & solusi air bersih, air minum, dan sanitasi untuk Kalimantan.</p>
+      </div>
+      <div>
+        <h4>Navigasi</h4>
+        <a href="#layanan">Layanan</a><a href="#harga">Biaya konsultasi</a><a href="#produk">Produk</a><a href="#status">Cek status</a>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <p id="footAlamat">Kalimantan Barat</p>
+        <p><a href="#" data-wa="Halo Tirta Contoh">WhatsApp</a></p>
+        <p><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></p>
+        <p id="footEmail"></p>
+      </div>
+    </div>
+    <p class="copy">© <span id="year"></span> Tirta Contoh · Pemilik: <span class="owner-inline">Pak Budi</span></p>
+  </footer>
+
+  <!-- WA FLOAT -->
+  <a href="#" class="wa-float" data-wa="Halo Tirta Contoh, saya ingin konsultasi." aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+  </a>
+
+  <!-- CART DRAWER -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Daftar penawaran">
+    <div class="drawer-head">
+      <h3>Daftar Penawaran</h3>
+      <button class="x" id="closeDrawer" aria-label="Tutup">×</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <form class="drawer-foot form" id="orderForm" novalidate>
+      <div class="total-line big"><span>Estimasi</span><strong id="cartTotal">Rp0</strong></div>
+      <label>Nama*<input name="nama" required maxlength="80" /></label>
+      <label>No. WhatsApp*<input name="wa" required inputmode="tel" maxlength="20" /></label>
+      <label>Alamat<input name="alamat" maxlength="300" /></label>
+      <label class="inline"><input type="checkbox" name="instalasi" checked /> Termasuk jasa pemasangan</label>
+      <label>Catatan<textarea name="catatan" rows="2" maxlength="1000"></textarea></label>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button class="btn btn-primary btn-block" type="submit">Minta penawaran resmi</button>
+    </form>
+  </aside>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="x" id="closeModal" aria-label="Tutup">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
