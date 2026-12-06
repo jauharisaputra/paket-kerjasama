@@ -215,8 +215,9 @@ details.card{padding:12px 16px}details summary{cursor:pointer;font-weight:700;mi
 .lengkapi{border:1px dashed var(--line);border-radius:12px;padding:12px;display:grid;gap:10px}
 </style>
 <section class="band" id="datapemain" style="padding-top:0"><div class="wrap">
-<div class="head"><div><h2>Data pemain per kategori usia</h2><p class="hint" style="margin-top:6px">Kategori dihitung dari tahun lahir: usia tahun ini 8 tahun ke bawah masuk KU-8, 9–10 tahun KU-10, dan seterusnya sampai KU-18.</p></div></div>
+<div class="head"><div><h2>Data pemain per kategori usia</h2><p class="hint" style="margin-top:6px">Kategori dihitung dari tahun lahir: usia tahun ini 8 tahun ke bawah masuk KU-8, 9–10 tahun KU-10, dan seterusnya sampai KU-18.</p></div><button class="btn wa" type="button" id="dpIngat">Ingatkan lengkapi data</button></div>
 <div class="ku" id="kuF"></div>
+<div id="dpRem" hidden style="margin-top:14px"><div class="head" style="margin-bottom:10px"><div><h3 style="font-size:24px">Pengingat lengkapi data</h3><p class="hint" id="dpRemSub" style="margin-top:4px"></p></div><button class="btn sm" type="button" id="dpReset">Tandai ulang semua</button></div><div class="rgrid" id="dpFams"></div></div>
 <div class="card" style="margin-top:12px"><table class="stack"><thead><tr><th>Pemain</th><th>Tempat, tgl lahir</th><th>Kategori</th><th>Posisi</th><th>Bergabung</th><th>NIK</th><th>Surat keluar SSB lama</th><th></th></tr></thead><tbody id="dpRows"></tbody></table></div>
 </div></section>
 
@@ -296,7 +297,7 @@ const lengkap=p=>p.tempat_lahir&&p.tgl_lahir&&p.punya_nik&&p.posisi;
 
 let busy=0,tt=null;
 const bar=n=>{busy+=n;$('#load').classList.toggle('on',busy>0)};
-const toast=(m,bad)=>{const t=$('#toast');t.textContent=m;t.className='toast'+(bad?' bad':'');t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4500)};
+const toast=(m,bad)=>{const t=$('#toast');t.textContent=m;t.className='toast'+(bad?' bad':'');t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,Math.max(4500,String(m).length*70))};
 const setTok=(t,r)=>{TOK=t;ROLE=r;try{if(t){LS.setItem('ssb-tok',t);LS.setItem('ssb-role',r)}else{LS.removeItem('ssb-tok');LS.removeItem('ssb-role')}}catch(e){}};
 
 async function api(action,data={}){
@@ -391,8 +392,21 @@ function renderData(){const A=act(),cnt={};A.forEach(p=>{const k=kat(p.tgl_lahir
   $('#kuF').innerHTML=opts.map(([v,l,n])=>`<button data-ku="${v}" class="${KF===v?'on':''}" title="${v.startsWith('KU-')?'Kategori usia '+v.slice(3)+' tahun':''}">${l}<b>${n}</b></button>`).join('');
   const list=A.filter(p=>KF==='all'||(KF==='kurang'?!lengkap(p):kat(p.tgl_lahir)===KF)).sort((a,b)=>(a.tgl_lahir||'9').localeCompare(b.tgl_lahir||'9')).reverse();
   const m='<span class="miss">belum</span>';
-  $('#dpRows').innerHTML=list.length?list.map(p=>`<tr><td><b>${esc(p.nama)}</b></td><td>${p.tempat_lahir||p.tgl_lahir?esc([p.tempat_lahir,dShort(p.tgl_lahir)].filter(Boolean).join(', ')):m}</td><td>${kat(p.tgl_lahir)?`<span class="kt">${esc(kat(p.tgl_lahir))}</span> <span class="hint">${umur(p.tgl_lahir)} th</span>`:m}</td><td>${esc(posisi(p.posisi))||m}</td><td>${esc(p.tahun_gabung||(p.tgl_daftar||'').slice(0,4))}</td><td class="ph">${p.punya_nik?esc(p.nik_mask):m}</td><td>${esc(p.surat_keluar||'Tidak perlu')}</td><td><button class="btn sm" data-e="${esc(p.id)}">Ubah</button></td></tr>`).join(''):'<tr><td colspan="8" class="empty">Tidak ada pemain di kategori ini.</td></tr>'}
+  $('#dpRows').innerHTML=list.length?list.map(p=>`<tr><td><b>${esc(p.nama)}</b></td><td>${p.tempat_lahir||p.tgl_lahir?esc([p.tempat_lahir,dShort(p.tgl_lahir)].filter(Boolean).join(', ')):m}</td><td>${kat(p.tgl_lahir)?`<span class="kt">${esc(kat(p.tgl_lahir))}</span> <span class="hint">${umur(p.tgl_lahir)} th</span>`:m}</td><td>${esc(posisi(p.posisi))||m}</td><td>${esc(p.tahun_gabung||(p.tgl_daftar||'').slice(0,4))}</td><td class="ph">${p.punya_nik?esc(p.nik_mask):m}</td><td>${esc(p.surat_keluar||'Tidak perlu')}</td><td><button class="btn sm" data-e="${esc(p.id)}">Ubah</button></td></tr>`).join(''):'<tr><td colspan="8" class="empty">Tidak ada pemain di kategori ini.</td></tr>';renderIngat()}
 $('#kuF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;KF=b.dataset.ku;renderData()});
+/* pengingat lengkapi data: satu pesan per nomor orang tua, hanya anak yang datanya kurang */
+const kurang=p=>{const k=[];if(!p.tempat_lahir&&!p.tgl_lahir)k.push('tempat & tanggal lahir');else{if(!p.tempat_lahir)k.push('tempat lahir');if(!p.tgl_lahir)k.push('tanggal lahir')}if(!p.punya_nik)k.push('NIK');if(!p.posisi)k.push('posisi');return k};
+const portal=()=>location.origin+location.pathname.replace(/index\.html$/,'');
+const msgData=l=>'Halo Bapak/Ibu, data pemain '+names(l)+' di '+(D.cfg.ssb||'akademi')+' belum lengkap:\n'+l.map(p=>'• '+p.nama+': '+kurang(p).join(', ')).join('\n')+'\n\nMohon dilengkapi di '+portal()+' (masuk dengan nomor HP dan PIN).'+(l.some(p=>!p.punya_pin)?' Jika baru pertama kali masuk, isi nomor HP saja lalu buat PIN.':'')+' NIK dapat dilihat di Kartu Keluarga. Terima kasih.';
+function renderIngat(){const box=$('#dpRem');box.hidden=KF!=='kurang';if(box.hidden)return;
+  const g={};for(const p of act().filter(p=>!lengkap(p)))(g[dig(p.hp)]??=[]).push(p);
+  const sent=D.sent.data||{},L=Object.entries(g);
+  $('#dpRemSub').textContent=L.length?L.length+' nomor orang tua perlu diingatkan, '+L.filter(([d])=>sent[d]).length+' sudah dikirim. Saudara dengan nomor yang sama digabung dalam satu pesan.':'Semua data pemain aktif sudah lengkap.';
+  $('#dpFams').innerHTML=L.map(([d,l])=>{const m=msgData(l);return `<div class="card fam ${sent[d]?'sent':''}"><h3>${esc(l.map(p=>p.nama).join(' & '))}</h3><span class="ph">${esc(l[0].hp)}</span><div class="prev">${esc(m)}</div><div class="acts"><a class="btn wa sm" target="_blank" rel="noopener" data-sd="${esc(d)}" href="${esc(wa(d,m))}">${sent[d]?'Kirim lagi':'Kirim WhatsApp'}</a><button class="btn sm" data-cd="1">Salin pesan</button>${sent[d]?`<span class="hint" style="align-self:center">Terkirim ${esc(dShort(sent[d]))}</span>`:''}</div></div>`}).join('')}
+$('#dpIngat').addEventListener('click',()=>{KF='kurang';renderData();$('#dpRem').scrollIntoView({block:'start'})});
+$('#dpFams').addEventListener('click',e=>{const a=e.target.closest('a[data-sd]');if(a){const hp=a.dataset.sd;(D.sent.data??={})[hp]=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());setTimeout(renderData,300);api('admin_sent',{bulan:'data',hp}).catch(()=>{});return}
+  const b=e.target.closest('button[data-cd]');if(b){const t=b.closest('.fam').querySelector('.prev').textContent;navigator.clipboard.writeText(t).then(()=>b.textContent='Tersalin',()=>b.textContent='Salin manual')}});
+$('#dpReset').addEventListener('click',e=>run(e.currentTarget,async()=>{await api('admin_sent',{bulan:'data',reset:true});delete D.sent.data;renderData()}));
 function renderAdmin(){renderData();
   $('#hTitle').textContent='Iuran latihan '+mName(M);
   const A=act(),n=A.length,pd=A.filter(p=>paid(p.id)).length,fee=D.cfg.fee;

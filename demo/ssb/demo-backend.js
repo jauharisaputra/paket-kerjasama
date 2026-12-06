@@ -111,7 +111,26 @@ function cekNik(nik, lahir) {
   return nik;
 }
 function nikDipakai(list, nik, kecualiId) {
-  return nik && list.some(function (p) { return p.nik === nik && p.status !== 'ditolak' && p.id !== kecualiId; });
+  return nik && list.find(function (p) { return p.nik === nik && p.status !== 'ditolak' && p.id !== kecualiId; });
+}
+function tglIndo(d) {
+  const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? Number(m[3]) + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'][Number(m[2]) - 1] + ' ' + m[1] : d;
+}
+/* pesan bentrok NIK; nama pemain lain hanya ditampilkan ke pelatih */
+function pesanNik(x, untuk) {
+  const hp6 = dig(x.hp).slice(-6), tgl = tglIndo(x.tgl_daftar);
+  if (untuk === 'pelatih') {
+    return x.status === 'menunggu'
+      ? 'NIK ini sudah dipakai pendaftaran "' + x.nama + '" (menunggu verifikasi, HP ...' + hp6 + ', daftar ' + tgl + '). Jika anaknya sama, tolak pendaftaran itu dulu di menu Verifikasi, lalu simpan lagi.'
+      : 'NIK ini sudah dipakai pemain aktif "' + x.nama + '". Periksa kembali NIK di Kartu Keluarga.';
+  }
+  if (x.status === 'menunggu') {
+    if (untuk === 'member') return 'NIK ini sudah dipakai di pendaftaran baru yang masih menunggu verifikasi pelatih (nomor HP berakhiran ' + hp6 + ', didaftarkan ' + tgl +
+      '). Kemungkinan anak ini juga didaftarkan lewat "Daftar baru". Hubungi pelatih agar pendaftaran ganda itu ditolak, lalu simpan data diri lagi.';
+    return 'NIK ini sudah dipakai di pendaftaran lain yang masih menunggu verifikasi pelatih. Kemungkinan anak ini sudah didaftarkan, jadi tidak perlu mendaftar lagi. Hubungi pelatih bila ada yang keliru.';
+  }
+  return 'NIK ini sudah terdaftar atas nama pemain aktif lain di akademi ini. Periksa kembali NIK di Kartu Keluarga. Jika NIK sudah benar, hubungi pelatih.';
 }
 /* tambah kolom baru di sheet Pemain lama tanpa menghapus data */
 function pastikanKolom() {
@@ -239,7 +258,8 @@ const A = {
     if (tempat.length < 2) throw new Error('Isi tempat lahir.');
     const nik = cekNik(b.nik, lahir);
     const t = tab('Pemain');
-    if (nikDipakai(t.list, nik)) throw new Error('NIK ini sudah terdaftar di akademi ini. Hubungi pelatih bila ini keliru.');
+    const bentrok = nikDipakai(t.list, nik);
+    if (bentrok) throw new Error(pesanNik(bentrok, 'publik'));
     const dup = t.list.find(function (p) {
       return p.status !== 'ditolak' && norm(p.nama) === norm(nama) && (dig(p.hp) === dig(hp) || (p.tgl_lahir && p.tgl_lahir === lahir));
     });
@@ -283,7 +303,8 @@ const A = {
     if (!p.nik || b.nik) {
       const nik = cekNik(b.nik || p.nik, lahir);
       if (p.nik && nik !== p.nik) throw new Error('NIK yang sudah tersimpan hanya bisa diubah pelatih.');
-      if (nikDipakai(t.list, nik, p.id)) throw new Error('NIK ini sudah dipakai pemain lain. Hubungi pelatih.');
+      const bentrok = nikDipakai(t.list, nik, p.id);
+      if (bentrok) throw new Error(pesanNik(bentrok, 'member'));
       p.nik = nik;
     } else cekNik(p.nik, lahir);
     p.tgl_lahir = lahir; p.tempat_lahir = tempat;
@@ -330,7 +351,8 @@ const A = {
     if (nama.length < 2 || dig(hp).length < 10) throw new Error('Nama dan nomor HP wajib diisi dengan benar.');
     const t = tab('Pemain'), lahir = String(b.tgl_lahir || '');
     const nik = b.nik ? cekNik(b.nik, lahir) : '';
-    if (nikDipakai(t.list, nik, b.id || '')) throw new Error('NIK ini sudah dipakai pemain lain.');
+    const bentrok = nikDipakai(t.list, nik, b.id || '');
+    if (bentrok) throw new Error(pesanNik(bentrok, 'pelatih'));
     const isi = function (p) {
       p.tgl_lahir = lahir; p.posisi = String(b.posisi || ''); p.tempat_lahir = String(b.tempat_lahir || '').trim(); p.nik = nik;
       p.tahun_gabung = String(b.tahun_gabung || '').replace(/\D/g, '').slice(0, 4);
